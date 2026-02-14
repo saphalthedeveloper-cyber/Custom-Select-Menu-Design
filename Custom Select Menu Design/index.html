@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Select Menu Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hero">
+        <div class="selector">
+               <div id="selectField">
+                <p id="selectText">Select Social Media</p>
+               <img src="images/arrow.png" alt="arrowimg" id="arrowimg">
+              </div>
+              <ul id="list" class="hideList">
+                <li class="option">
+                    <img src="images/facebook.png" alt="facebook">
+                    <p>Facebook</p>
+                </li>
+                  <li class="option">
+                    <img src="images/whatsapp.png" alt="whatsapp">
+                    <p>Whatsapp</p>
+                </li>
+                  <li class="option">
+                    <img src="images/instagram.png" alt="instagram">
+                    <p>Instagram</p>
+                </li>
+                  <li class="option">
+                    <img src="images/youtube.png" alt="youtube">
+                    <p>Youtube</p>
+                    </li>
+              </ul>
+        </div>
+    </div>
+    <script>
+        var selectField=document.getElementById('selectField');
+        var selectText=document.getElementById('selectText');
+        var options=document.getElementsByClassName('option');
+        var list=document.getElementById('list');
+        var arrowImg=document.getElementById('arrowimg');
+
+        selectField.onclick=()=>{
+            list.classList.toggle('hideList')
+              arrowImg.classList.toggle('rotate')
+        }
+
+        Array.from(options).forEach(option=>{
+            option.addEventListener('click',function(){
+                selectText.textContent=this.textContent
+                list.classList.toggle('hideList')
+                arrowImg.classList.toggle('rotate')
+            })
+        })
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
